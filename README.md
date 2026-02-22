@@ -167,6 +167,25 @@ Cada feature lazy-loaded, reutiliza componentes del kit compartido.
 7. Crear prototipo de generador de avatares estilizados (pipeline prompts + revisión humana).  
 8. Preparar script de ingesta de convocatorias/datos públicos.
 
+## 18. Setup actual (Angular 20 + Strapi 5 + Node 20.19.5)
+- `frontend/`: generado con Angular CLI 20, standalone + routing + SCSS + PWA (`@angular/pwa`).  
+- `cms/`: creado con Strapi 5 (TypeScript), apuntando a PostgreSQL (configurable vía `.env`).  
+- **Node requerido para CMS:** 20.19.5. Se instaló localmente bajo `.tools/node-v20.19.5-linux-x64`.  
+- **Scripts sugeridos:**  
+  ```bash
+  # Frontend
+  cd frontend
+  npm install
+  npm run start
+
+  # Backend (usa la versión de Node 20.19.5)
+  export PATH="$(pwd)/../.tools/node-v20.19.5-linux-x64/bin:$PATH"
+  cd cms
+  npm install
+  npm run develop
+  ```
+- Próximos pasos: conectar Strapi con PostgreSQL gestionado, definir esquemas iniciales y automatizar ingestión de datos.
+
 ---
 
 Este documento sirve como base estratégica y técnica. Próximo commit: scaffolding de proyectos (Angular + Strapi) y setup inicial de infraestructura/documentación.
