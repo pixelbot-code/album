@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "squads",
+  "info": {
+    "displayName": "Squad",
+    "description": "Convocatorias por torneo y país"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "tournament": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tournament.tournament"
+    },
+    "country": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::country.country",
+      "required": true
+    },
+    "coach_name": {
+      "type": "string"
+    },
+    "formation": {
+      "type": "string"
+    },
+    "updated_at_source": {
+      "type": "datetime"
+    },
+    "notes": {
+      "type": "text"
+    }
+  }
+}

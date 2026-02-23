@@ -1,0 +1,51 @@
+{
+  "kind": "collectionType",
+  "collectionName": "transactions",
+  "info": {
+    "displayName": "Transaction",
+    "description": "Pagos Stripe/Wompi"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "user_sub": {
+      "type": "string",
+      "required": true
+    },
+    "product_type": {
+      "type": "enumeration",
+      "enum": ["subscription", "booster", "avatar_pack", "league_pro"],
+      "required": true
+    },
+    "amount": {
+      "type": "decimal",
+      "required": true
+    },
+    "currency": {
+      "type": "enumeration",
+      "enum": ["USD", "COP", "MXN", "BRL"],
+      "default": "USD"
+    },
+    "provider": {
+      "type": "enumeration",
+      "enum": ["stripe", "wompi"],
+      "required": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["pending", "succeeded", "failed", "refunded"],
+      "default": "pending"
+    },
+    "provider_reference": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "json"
+    },
+    "purchased_at": {
+      "type": "datetime",
+      "default": "now"
+    }
+  }
+}

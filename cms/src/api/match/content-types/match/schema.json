@@ -1,0 +1,54 @@
+{
+  "kind": "collectionType",
+  "collectionName": "matches",
+  "info": {
+    "displayName": "Match",
+    "description": "Partidos disponibles para predicción"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "tournament": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tournament.tournament",
+      "required": true
+    },
+    "stage": {
+      "type": "enumeration",
+      "enum": ["group", "round16", "quarter", "semi", "third", "final", "qualifier"],
+      "default": "group"
+    },
+    "kickoff": {
+      "type": "datetime",
+      "required": true
+    },
+    "home_country": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::country.country",
+      "required": true
+    },
+    "away_country": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::country.country",
+      "required": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["scheduled", "live", "finished"],
+      "default": "scheduled"
+    },
+    "home_score": {
+      "type": "integer"
+    },
+    "away_score": {
+      "type": "integer"
+    },
+    "odds_snapshot": {
+      "type": "json"
+    }
+  }
+}

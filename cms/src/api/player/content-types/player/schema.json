@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "players",
+  "info": {
+    "displayName": "Player",
+    "description": "Jugadores convocados"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "full_name": {
+      "type": "string",
+      "required": true
+    },
+    "nickname": {
+      "type": "string"
+    },
+    "position": {
+      "type": "enumeration",
+      "enum": ["GK", "DF", "MF", "FW"],
+      "required": true
+    },
+    "club": {
+      "type": "string"
+    },
+    "birthdate": {
+      "type": "date"
+    },
+    "squad": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::squad.squad",
+      "required": true
+    },
+    "stats_snapshot": {
+      "type": "json"
+    }
+  }
+}

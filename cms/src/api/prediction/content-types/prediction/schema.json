@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "predictions",
+  "info": {
+    "displayName": "Prediction",
+    "description": "Pronósticos enviados por usuarios"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "user_sub": {
+      "type": "string",
+      "required": true
+    },
+    "match": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::match.match",
+      "required": true
+    },
+    "predicted_home": {
+      "type": "integer",
+      "required": true
+    },
+    "predicted_away": {
+      "type": "integer",
+      "required": true
+    },
+    "booster": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::booster.booster"
+    },
+    "points_awarded": {
+      "type": "decimal",
+      "default": 0
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["pending", "scored", "void"],
+      "default": "pending"
+    }
+  }
+}

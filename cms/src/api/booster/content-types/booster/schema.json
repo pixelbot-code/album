@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "boosters",
+  "info": {
+    "displayName": "Booster"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "code": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true,
+      "unique": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "multiplier": {
+      "type": "decimal",
+      "default": 1
+    },
+    "usage_limit": {
+      "type": "integer",
+      "default": 1
+    },
+    "premium_only": {
+      "type": "boolean",
+      "default": false
+    },
+    "rules": {
+      "type": "json"
+    }
+  }
+}

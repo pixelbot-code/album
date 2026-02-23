@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "league_members",
+  "info": {
+    "displayName": "League Member"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "league": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::league.league",
+      "required": true
+    },
+    "user_sub": {
+      "type": "string",
+      "required": true
+    },
+    "role": {
+      "type": "enumeration",
+      "enum": ["owner", "admin", "member"],
+      "default": "member"
+    },
+    "invited_by": {
+      "type": "string"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["pending", "active", "blocked"],
+      "default": "active"
+    }
+  }
+}

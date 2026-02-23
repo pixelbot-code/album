@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tournaments",
+  "info": {
+    "displayName": "Tournament",
+    "description": "Competiciones disponibles"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "code": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true,
+      "unique": true
+    },
+    "year": {
+      "type": "integer",
+      "required": true
+    },
+    "scope": {
+      "type": "enumeration",
+      "enum": ["world", "continental", "regional", "club"],
+      "default": "world",
+      "required": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["planning", "upcoming", "live", "archived"],
+      "default": "planning"
+    },
+    "start_date": {
+      "type": "date"
+    },
+    "end_date": {
+      "type": "date"
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

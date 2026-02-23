@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "player_avatars",
+  "info": {
+    "displayName": "Player Avatar",
+    "description": "Avatares estilizados para cada jugador"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "player": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::player.player",
+      "required": true
+    },
+    "style": {
+      "type": "enumeration",
+      "enum": ["cartoon", "lowpoly", "minimal", "videogame"],
+      "default": "cartoon",
+      "required": true
+    },
+    "asset": {
+      "type": "media",
+      "required": false
+    },
+    "caption": {
+      "type": "string"
+    },
+    "disclaimer_visible": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

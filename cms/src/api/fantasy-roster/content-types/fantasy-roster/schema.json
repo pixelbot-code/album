@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "fantasy_rosters",
+  "info": {
+    "displayName": "Fantasy Roster",
+    "description": "Selecciones fantasy por usuario y partido"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "user_sub": {
+      "type": "string",
+      "required": true
+    },
+    "match": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::match.match",
+      "required": true
+    },
+    "picks": {
+      "type": "json",
+      "required": true
+    },
+    "bonus_points": {
+      "type": "decimal",
+      "default": 0
+    }
+  }
+}

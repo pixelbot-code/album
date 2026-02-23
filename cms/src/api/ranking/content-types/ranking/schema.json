@@ -1,0 +1,41 @@
+{
+  "kind": "collectionType",
+  "collectionName": "rankings",
+  "info": {
+    "displayName": "Ranking"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "user_sub": {
+      "type": "string",
+      "required": true
+    },
+    "tournament": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tournament.tournament",
+      "required": true
+    },
+    "scope": {
+      "type": "enumeration",
+      "enum": ["global", "regional", "private", "corporate"],
+      "default": "global"
+    },
+    "scope_ref": {
+      "type": "string"
+    },
+    "points": {
+      "type": "decimal",
+      "default": 0
+    },
+    "rank_position": {
+      "type": "integer"
+    },
+    "streak": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

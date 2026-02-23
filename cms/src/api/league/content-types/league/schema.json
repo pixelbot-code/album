@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "leagues",
+  "info": {
+    "displayName": "League",
+    "description": "Ligas públicas, privadas o corporativas"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": ["public", "private", "corporate"],
+      "default": "private",
+      "required": true
+    },
+    "owner_sub": {
+      "type": "string",
+      "required": true
+    },
+    "join_code": {
+      "type": "string",
+      "unique": true
+    },
+    "branding": {
+      "type": "json"
+    },
+    "region": {
+      "type": "string"
+    },
+    "tournament": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tournament.tournament"
+    },
+    "settings": {
+      "type": "json"
+    }
+  }
+}
